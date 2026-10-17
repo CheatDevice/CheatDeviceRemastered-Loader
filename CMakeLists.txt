@@ -5,14 +5,15 @@ project(
   VERSION 0.2
   DESCRIPTION "Plugin that loads CheatDevice Remastered ONLY when you start GTA LCS / VCS."
   HOMEPAGE_URL "http://cheatdeviceremastered.com"
-  LANGUAGES C
+  LANGUAGES C ASM
 )
+
+# Include PSPSDK CMake stuff
+include("$ENV{PSPDEV}/psp/share/pspdev.cmake")
 
 set(PROJECT_AUTHOR "daniemun")
 
 add_subdirectory(src)
-
-include("$ENV{PSPDEV}/psp/share/pspdev.cmake")
 
 add_prx_module(${PROJECT_NAME} ${MAIN_SOURCES})
 
@@ -27,6 +28,12 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
   RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
   LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib"
   ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/archive"
+  C_STANDARD 23
+  C_STANDARD_REQUIRED ON
+)
+
+target_include_directories(${PROJECT_NAME} PRIVATE
+  ${CMAKE_CURRENT_BINARY_DIR}
 )
 
 target_compile_options(${PROJECT_NAME} PRIVATE
@@ -34,6 +41,7 @@ target_compile_options(${PROJECT_NAME} PRIVATE
   -fno-pic
   -G0
   -mtune=mips32r2
+  -mpreferred-stack-boundary=4
 
   -Werror
   -Wall
@@ -46,12 +54,12 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
   pspkubridge
 )
 
-target_include_directories(${PROJECT_NAME} PRIVATE
-  ${CMAKE_CURRENT_BINARY_DIR}
-)
-
 target_link_options(${PROJECT_NAME} PRIVATE
   -specs=${PSPDEV}/psp/sdk/lib/prxspecs
+  -Wl,-q,-T${PSPDEV}/psp/sdk/lib/linkfile.prx
+  ${PSPDEV}/psp/sdk/lib/prxexports.o
   -Wl,-zmax-page-size=128
-  -flto
+
+  -Wl,-static
+  -Wl,--gc-sections
 )
