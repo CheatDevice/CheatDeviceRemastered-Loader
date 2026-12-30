@@ -4,7 +4,7 @@ project(
   CDRCompatLoader
   VERSION 0.2
   DESCRIPTION "Plugin that loads CheatDevice Remastered ONLY when you start GTA LCS / VCS."
-  HOMEPAGE_URL "http://cheatdeviceremastered.com"
+  HOMEPAGE_URL "http://cheatdevice.github.io/remastered"
   LANGUAGES C ASM
 )
 

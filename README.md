@@ -5,7 +5,7 @@
 > [!WARNING]
 > This is a **Work in Progress** and is **UNTESTED**!
 
-Plugin that loads [CheatDevice Remastered](https://github.com/Freakler/CheatDeviceRemastered) ONLY when you start GTA LCS / VCS.
+Plugin that loads [CheatDevice Remastered](https://github.com/CheatDevice/CheatDeviceRemastered) ONLY when you start GTA: LCS / VCS.
 
 ## Why?
 
@@ -39,7 +39,7 @@ CheatDevice Remastered Lite will be loaded if:
 > [!WARNING]
 > Do not use this with ***PPSSPP***, ***ARK-4***, ***ARK-5*** or ***Adrenaline v8+ (PSVita)***. Those have per-game plugins and do not need this plugin at all.
 
-0. [Install CheatDevice Remastered](https://github.com/Freakler/CheatDeviceRemastered/blob/main/README.md#installation)
+0. [Install CheatDevice Remastered](https://github.com/CheatDevice/CheatDeviceRemastered/blob/main/README.md#installation)
 
 1. Append the following line to `ms0:/seplugins/GAME.TXT`:
 
@@ -51,7 +51,7 @@ ms0:PSP/PLUGINS/cheatdevice_remastered/CDRCompatLoader.prx 1
 
 ## Acknowledgments
 
-- [Freakler](https://github.com/Freakler): For developing [CheatDevice Remastered](https://github.com/Freakler/CheatDeviceRemastered) and helping with testing
+- [Freakler](https://github.com/Freakler): For developing [CheatDevice Remastered](https://github.com/CheatDevice/CheatDeviceRemastered) and helping with testing
 - [Acid_Snake](https://github.com/JoseAaronLopezGarcia) and [GrayJack](https://github.com/GrayJack): Help with ARK-5, Epinephrine and general CFW stuff!
 
 ## License
