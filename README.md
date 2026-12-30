@@ -48,6 +48,7 @@ ms0:PSP/PLUGINS/cheatdevice_remastered/CDRCompatLoader.prx 1
 ```
 
 2. Done!
+<<<<<<< HEAD
 
 ## Acknowledgments
 
@@ -61,3 +62,5 @@ Licensed under MIT - feel free to use, copy, modify, merge, publish, distribute,
 [You can read the full LICENSE file here.](LICENSE)
 
 <p align="right"><a href="#readme-top">Back to the top</a></p>
+=======
+>>>>>>> 495083826a88927b4c5edaf03117f47c799c639e
